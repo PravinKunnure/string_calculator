@@ -18,4 +18,10 @@ void main() {
     expect(calculator.add("1,5"), 6);
   });
 
+
+  test('Multiple numbers separated by comma', () {
+    final calculator = StringCalculator();
+    expect(calculator.add("1,2,3,4"), 10);
+  });
+
 }
