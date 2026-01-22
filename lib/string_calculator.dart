@@ -7,21 +7,22 @@ class StringCalculator {
     String delimiter = ',';
     String data = numbers;
 
-    // Check for custom delimiter
     if (numbers.startsWith('//')) {
-      final parts = numbers.split('\n');
-      delimiter = parts[0][2]; // gets the delimiter character
-      data = parts[1];
+      final lines = numbers.split('\n');
+      delimiter = lines[0].substring(2);
+      data = lines[1];
     }
 
-    // Replace newline with delimiter
     final normalized = data.replaceAll('\n', delimiter);
+    final values = normalized.split(delimiter).map(int.parse).toList();
 
-    // Split using the delimiter
-    final values = normalized.split(delimiter);
+    final negatives = values.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception(
+        'negative numbers not allowed ${negatives.join(",")}',
+      );
+    }
 
-    // Convert to int and sum
-    return values.map(int.parse).reduce((a, b) => a + b);
+    return values.reduce((a, b) => a + b);
   }
-
 }
